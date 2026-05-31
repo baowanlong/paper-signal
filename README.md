@@ -6,139 +6,141 @@
 ![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php)
 ![License](https://img.shields.io/badge/License-GPL--2.0-green)
 
-**A modern, dark-themed WordPress blog theme with glassmorphism effects, animated starfield background, and responsive design.**
+**一款现代化的暗色 WordPress 博客主题，具有毛玻璃效果、星空动画背景和响应式设计。**
+
+[在线预览](https://blog.gui.ge) · [安装使用](#安装) · [功能特性](#功能特性)
 
 </div>
 
 ---
 
-## Features
+## 功能特性
 
-- **Animated Starfield Background** — Canvas-based twinkling stars that respond to mouse movement
-- **Glassmorphism UI** — Frosted glass cards with backdrop blur and subtle gradients
-- **Dark / Light Mode** — One-click theme toggle with system preference detection
-- **Responsive Grid Layout** — Auto-adapting card grid for posts, sidebar, and featured content
-- **Profile Hero Section** — Two-column intro card with avatar, tags, and bio
-- **Sticky Navigation** — Fixed header with search, menu, and theme toggle
-- **Friend Links Panel** — Configurable friend/blogroll section with icons
-- **Quick Links** — Customizable shortcut grid (navigation, image hosting, etc.)
-- **Twitter/X Timeline** — Cached tweet display in sidebar (configurable)
-- **Auto Load More** — Infinite scroll for post archives (up to 3 pages, then pagination)
-- **Code Window Styling** — Syntax-highlighted code blocks with window chrome
-- **Custom Fonts** — Localized Chinese font (Douyin Sans) + Inter Variable + Font Awesome
-- **SEO Friendly** — Semantic HTML5, Open Graph support, clean permalink structure
-- **Performance Optimized** — Local font hosting, lazy loading, minimal external requests
+- **星空动画背景** — 基于 Canvas 的闪烁星空，跟随鼠标交互
+- **毛玻璃 UI** — 半透明卡片 + backdrop blur + 渐变光晕
+- **深色/浅色模式** — 一键切换，自动检测系统偏好
+- **响应式网格布局** — 文章卡片、侧边栏、精选内容自适应排列
+- **个人介绍首屏** — 双栏头像卡片，支持标签、简介、时间轴
+- **固定导航栏** — 顶部搜索、菜单、主题切换
+- **友链面板** — 可配置的友情链接区域，支持图标
+- **快捷链接** — 可自定义的快捷入口网格
+- **Twitter/X 时间线** — 侧边栏推文展示（带缓存）
+- **自动加载更多** — 文章列表无限滚动（最多 3 页，之后分页）
+- **代码窗口样式** — 带窗口圆角的代码高亮块
+- **本地化字体** — 抖音 Sans（中文）+ Inter Variable（英文）+ Font Awesome 图标，全部本地加载
+- **SEO 友好** — 语义化 HTML5、Open Graph 支持、干净的永久链接结构
+- **性能优化** — 字体本地化、懒加载、最少外部请求
 
-## Installation
+## 安装
 
-1. Download or clone this repository:
+1. 下载或克隆本仓库：
    ```bash
-   git clone https://github.com/YOUR_USERNAME/paper-signal.git
+   git clone https://github.com/baowanlong/paper-signal.git
    ```
 
-2. Copy the `paper-signal` folder to your WordPress themes directory:
+2. 将 `paper-signal` 文件夹复制到 WordPress 主题目录：
    ```
    wp-content/themes/paper-signal/
    ```
 
-3. Activate the theme in **WordPress Admin → Appearance → Themes**
+3. 在 **WordPress 后台 → 外观 → 主题** 中启用
 
-4. Configure the theme via **Appearance → Customize**
+4. 在 **外观 → 自定义** 中配置主题
 
-## Configuration
+## 配置说明
 
-### Logo & Branding
+### Logo 和品牌
 
-Replace these files in `assets/`:
-- `gui-ge-title-logo-header.png` — Header logo
-- `gui-ge-title-logo.png` — Footer / favicon logo
+替换 `assets/` 目录下的文件：
+- `gui-ge-title-logo-header.png` — 顶部导航 Logo
+- `gui-ge-title-logo.png` — 页脚 / Favicon Logo
 
-Or define a custom logo in `functions.php`:
+或在 `functions.php` 中定义自定义 Logo：
 ```php
 define( 'PAPER_SIGNAL_HOME_TITLE_IMAGE', 'https://your-domain.com/your-logo.png' );
 ```
 
-### Social Links
+### 社交链接
 
-Edit `functions.php` and update the social links array:
+编辑 `functions.php`，更新社交链接数组：
 ```php
 'social-link' => 'mailto://your-email@example.com',
 ```
 
-### Friend Links
+### 友情链接
 
-Edit `inc/sidebar.php` and update the `$paper_signal_friend_slots` array:
+编辑 `inc/sidebar.php`，更新 `$paper_signal_friend_slots` 数组：
 ```php
 $paper_signal_friend_slots = array(
     array(
         'mark' => '01',
-        'name' => 'Blog Name',
-        'desc' => 'Description',
+        'name' => '博客名称',
+        'desc' => '描述',
         'url'  => 'https://example.com',
         'icon' => get_template_directory_uri() . '/assets/external/icon.png',
     ),
-    // Add more...
+    // 继续添加...
 );
 ```
 
-### Quick Links
+### 快捷链接
 
-Edit `inc/sidebar.php` and update the `$paper_signal_quick_links` array.
+编辑 `inc/sidebar.php`，更新 `$paper_signal_quick_links` 数组。
 
-### Navigation Menu
+### 导航菜单
 
-Register a menu in **Appearance → Menus** and assign it to the "Header" location.
+在 **外观 → 菜单** 中创建菜单并分配到 "Header" 位置。
 
-### Widgets
+### 侧边栏组件
 
-The sidebar supports these widget areas:
-- **公告板** (Announcements) — Notice card
-- **随便看看** (Random Posts) — Random post suggestions
-- **最新评论** (Recent Comments) — Latest comments display
+侧边栏支持以下区域：
+- **公告板** — 通知卡片
+- **随便看看** — 随机文章推荐
+- **最新评论** — 最新评论展示
 
-## File Structure
+## 文件结构
 
 ```
 paper-signal/
-├── style.css              # Main stylesheet (CSS variables, responsive)
-├── functions.php          # Theme setup, enqueues, custom functions
-├── header.php             # Site header, navigation, starfield canvas
-├── footer.php             # Site footer, social links, copyright
-├── index.php              # Homepage template
-├── single.php             # Single post template
-├── archive.php            # Archive/category template
-├── page.php               # Static page template
-├── 404.php                # 404 error page
-├── search.php             # Search results template
-├── searchform.php         # Search form
-├── comments.php           # Comments template
+├── style.css              # 主样式表（CSS 变量、响应式）
+├── functions.php          # 主题设置、样式/脚本加载、自定义函数
+├── header.php             # 顶部导航、星空 Canvas
+├── footer.php             # 页脚、社交链接、版权
+├── index.php              # 首页模板
+├── single.php             # 文章详情模板
+├── archive.php            # 归档/分类模板
+├── page.php               # 独立页面模板
+├── 404.php                # 404 错误页
+├── search.php             # 搜索结果模板
+├── searchform.php         # 搜索表单
+├── comments.php           # 评论模板
 ├── inc/
-│   ├── intro.php          # Hero/profile section
-│   ├── sidebar.php        # Sidebar widgets, friend links, quick links
-│   └── featured.php       # Featured posts section
+│   ├── intro.php          # 首屏个人介绍
+│   ├── sidebar.php        # 侧边栏组件、友链、快捷链接
+│   └── featured.php       # 精选文章区域
 ├── template-parts/
-│   ├── content-card.php   # Post card template
-│   └── content-featured.php # Featured card template
+│   ├── content-card.php   # 文章卡片模板
+│   └── content-featured.php # 精选卡片模板
 ├── assets/
 │   ├── css/
 │   │   └── code-window.css
 │   ├── js/
-│   │   └── theme.js       # Starfield animation, interactions
+│   │   └── theme.js       # 星空动画、交互逻辑
 │   ├── fonts/
 │   │   ├── InterVariable.woff2
-│   │   └── douyin-sans/   # Chinese font files
-│   └── external/          # External badge/icon placeholders
+│   │   └── douyin-sans/   # 中文字体文件
+│   └── external/          # 外部图标占位
 ├── fonts/
-│   ├── all.min.css        # Font Awesome styles
-│   └── fa-*.woff2         # Font Awesome font files
-└── screenshot.png         # Theme preview image
+│   ├── all.min.css        # Font Awesome 样式
+│   └── fa-*.woff2         # Font Awesome 字体文件
+└── screenshot.png         # 主题预览截图
 ```
 
-## Customization
+## 自定义
 
-### Colors
+### 颜色
 
-Edit CSS variables in `style.css`:
+编辑 `style.css` 中的 CSS 变量：
 ```css
 :root {
     --ps-bg: #111c2c;
@@ -152,46 +154,54 @@ Edit CSS variables in `style.css`:
 }
 ```
 
-### Starfield
+### 星空动画
 
-The starfield animation is in `assets/js/theme.js`. You can adjust:
-- Star count and size
-- Animation speed
-- Mouse interaction intensity
-- Color palette
+星空动画在 `assets/js/theme.js` 中，可调整：
+- 星星数量和大小
+- 动画速度
+- 鼠标交互强度
+- 颜色调板
 
-### Font
+### 字体
 
-The theme uses three font families:
-- **Douyin Sans** — Chinese text (localized in `assets/fonts/douyin-sans/`)
-- **Inter Variable** — Latin text (localized in `assets/fonts/`)
-- **Font Awesome** — Icons (localized in `fonts/`)
+主题使用三种字体：
+- **抖音 Sans** — 中文文本（本地化在 `assets/fonts/douyin-sans/`）
+- **Inter Variable** — 英文文本（本地化在 `assets/fonts/`）
+- **Font Awesome** — 图标（本地化在 `fonts/`）
 
-To use a different Chinese font, replace the douyin-sans files and update `douyin-sans.css`.
+如需更换中文字体，替换 douyin-sans 文件并更新 `douyin-sans.css`。
 
-## Requirements
+## 环境要求
 
 - WordPress 6.0+
 - PHP 8.0+
-- Modern browser (Chrome, Firefox, Safari, Edge)
+- 现代浏览器（Chrome、Firefox、Safari、Edge）
 
-## License
+## 许可证
 
-This theme is licensed under the [GNU General Public License v2.0](LICENSE).
+本主题基于 [GNU 通用公共许可证 v2.0](LICENSE) 开源。
 
-## Credits
+## 致谢
 
-- [Font Awesome](https://fontawesome.com/) — Icons
-- [Inter](https://rsms.me/inter/) — Latin typeface
-- [Douyin Sans](https://www.douyin.com/) — Chinese typeface
-- [Travellings](https://www.travellings.cn/) — Blog ring network
+- [Font Awesome](https://fontawesome.com/) — 图标
+- [Inter](https://rsms.me/inter/) — 英文字体
+- [抖音 Sans](https://www.douyin.com/) — 中文字体
+- [开往](https://www.travellings.cn/) — 博客互助网络
 
-## Contributing
+## 参与贡献
 
-Contributions are welcome! Please open an issue or submit a pull request.
+欢迎提交 Issue 和 Pull Request！
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Fork 本仓库
+2. 创建功能分支（`git checkout -b feature/amazing-feature`）
+3. 提交更改（`git commit -m '添加某个功能'`）
+4. 推送到分支（`git push origin feature/amazing-feature`）
+5. 发起 Pull Request
+
+---
+
+<div align="center">
+
+**作者博客：[blog.gui.ge](https://blog.gui.ge)**
+
+</div>
