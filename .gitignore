@@ -1,0 +1,26 @@
+# Backup files
+*.bak
+*.bak-*
+*.bak.*
+*.polluted
+*.tmp
+*.orig
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if building assets)
+node_modules/
+npm-debug.log
+
+# WordPress
+wp-config.php
+.htaccess
